@@ -1,0 +1,189 @@
+/* Importing Google fonts*/
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url(header-landing.css);
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+:root{
+    
+    --color-primary-1: #fff9ea;
+    --color-primary-2: #ffe8b4;
+    --color-primary-3: #f8d477;
+    --color-primary-4: #ffe100;
+    --color-primary-5: #ffcb45;
+    --color-primary-6: #e9a209;
+
+    --color-neutral-0: #fff;
+    --color-neutral-1: #1d1d1d;
+
+
+    /* Font size */
+    --font-size-s: 0.9rem;
+    --font-size-n: 1rem;
+    --font-size-m: 1.12rem;
+    --font-size-l: 1.5rem;
+    --font-size-xl: 2rem;
+    --font-size-xxl: 2.3rem;
+
+    /* Font weigth */ 
+    --font-weigth-normal: 400;
+    --font-weigth-medium: 500;
+    --font-weigth-semibold: 600;
+    --font-weigth-bold: 700;
+
+    /* Border radius */
+    --border-radius-s: 8px;
+    --border-radius-m: 30px;
+    --border-radius-circle: 50%;
+
+    /* Site max width*/
+    --site-max-width: 1300px;
+
+}
+/* Stylings for whole site */
+ul{
+    list-style: none;
+}
+
+a{
+   text-decoration: none; 
+}
+button{
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+img{
+    width: 100%;
+}
+
+.section-content{
+    padding: 0 40px;
+    margin: 0 auto;
+    max-width: var(--site-max-width);
+}
+
+
+/* Hero Section*/
+.hero-section{
+    min-height: calc(100vh- 300.922px);
+    background: var(--color-primary-1);
+}
+
+.hero-section .section-content{
+    display: flex;
+    align-items: center;
+    padding-top: 50px;
+    min-height: 100vh;
+    color: var(--color-neutral-1);
+    justify-content: space-between;
+}
+
+.hero-section .hero-details .title{
+    margin-top: 8px;
+    font-size: var(--font-size-xxl);
+    color: var(--color-primary-6);
+    font-family: "Bagel Fat One", system-ui;
+}
+
+.hero-section .hero-details .subtitle{
+    margin-top: 8px;
+    max-width: 70%;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weigth-semibold);
+}
+
+.hero-section .hero-details .description{
+    max-width: 70%;
+    margin: 24px 0 40px;
+    font-size: var(--font-size-m);
+}
+
+.hero-section .hero-details .buttons{
+    display: flex;
+    gap: 20px;
+}
+.hero-section .hero-details .button{
+    padding: 10px 20px;
+    border: 2px solid transparent;
+    color: var(--primary-color);
+    border-radius: var(--border-radius-m);
+    background: var(--color-primary-6);
+    font-weight: var(--font-weigth-medium);
+    transition: 0.3s ease;
+}
+
+.hero-section .hero-details .button:hover,
+.hero-section .hero-details .contact-us{
+    color: var(--color-neutral-1) ;
+    border-color: var(--color-neutral-1);
+    background: transparent;
+}
+
+.hero-section .hero-details .contact-us:hover{
+    color: var(--primary-color) ;
+    border: 2px solid transparent;
+    background: var(--color-primary-6);
+}
+.hero-section .hero-image-wrapper{
+    max-width: 500px;
+    margin-right: 10px;
+    margin-top: 10px;
+    transform: rotate(340deg);
+    z-index: 2;
+
+   
+}
+
+.shape {
+    background-color: var(--color-primary-2);
+    width: 45%;
+    height: 100%;
+    position: absolute;
+    border-radius: 70% 50% 16% 20%;
+    top: 0;
+    right: 0;
+    z-index: 1;
+}
+
+/* Responsive media query code for ax wudth 900px*/
+@media screen and (max-width: 900px) {
+
+    :root{
+        /* Font size */
+        --font-size-s: 0.9rem;
+        --font-size-n: 1rem;
+        --font-size-m: 1rem;
+        --font-size-l: 1.3rem;
+        --font-size-xl: 1.5rem;
+        --font-size-xxl: 1.8rem;
+    }
+
+    .hero-section .section-content{
+        gap: 30px;
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 30px 20px 20px;
+        justify-content: center;
+    
+    }
+
+    .hero-section .hero-image-wrapper{
+        max-width: 270px;
+        margin-right: 0;
+    }
+
+    .hero-section .hero-details :is(.subtitle, .description)  {
+        max-width: 100%;
+    }
+
+    .hero-section .hero-details .buttons{
+        justify-content: center;
+    }
+
+}
