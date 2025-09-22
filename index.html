@@ -1,120 +1,94 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Melfy</title>
-  <link rel="stylesheet" href="./css/style.css"/>
-  <link rel="stylesheet" href="./css/header.css">
-  <link rel="stylesheet" href="./css/footer.css">
-  <link rel="stylesheet" href="./css/cores.css">
-  <script src="./js/toggle.js" defer></script>
-  <script src="./js/header.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Istok+Web:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/landing/landing.css">
+ 
+
+    <title>Melfy</title>
 </head>
-
 <body>
-  <div class="header-bg"></div>
-  <div id="header"></div> 
+    <header>
+        <nav class="navbar">
+            <a href="#" class="nav-logo">
+                <img src="img/Melfy-versão final.svg" alt="" class="logo-image">
+            </a>
+            <ul class="nav-menu">
+                <button id="menu-close-button" class="fas fa-times" ></button>
+                <li class="nav item">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
 
-  <main class="main-content">
-    <div class="circle"></div>
-    <div class="intro">
-      <h2>Melfy</h2>
-      <button class="button">Saiba Mais</button>
-    </div>
+                <li class="nav item">
+                    <a href="#" class="nav-link">Sobre</a>
+                </li>
 
-  <div class="confeiteira">
-        <img src="./img/img/confeiteira.png" alt="" class="confeiteira-img">
-    </div>
+                <li class="nav item">
+                    <a href="confeitarias.html" class="nav-link">Produtos</a>
+                </li>
 
-    <div class="desserts-container">
-      <div class="dessert-card" style="top: 30px; left: 49%;">
-        <img class="images" src="./img/img/cupcakes.png" alt="">
-        <h3>Cupcakes</h3>
-      </div>
-      <div class="dessert-card" style="top: 140px; left: 32%;">
-        <img class="images"  style="left: 0%; height: 110px; width: 110px;" src="./img/img/boloabertura.png" alt="">
-        <h3 class="bolo">Bolos</h3>
-      </div>
-      <div class="dessert-card" style="top: 140px; left: 66%;">
-        <img class="images" style="left: 0%; top: 15%; height: 80px; width: 110px;" src="./img/img/tortaabertura.png" alt="">
-        <h3 class="torta">Torta</h3>
-      </div>
-      <div class="dessert-card" style="top: 310px; left: 40%;">
-        <img class="images" style="left: 0%; top: 10%; height: 100px; width: 100px;" src="./img/img/mousse.png" alt="">
-        <h3 class="mousse">Mousse</h3>
-      </div>
-      <div class="dessert-card" style="top: 310px; left: 60%;">
-        <img class="images" style="left: 0%; top: 10%; height: 110px; width: 110px;" src="./img/img/alfajor.png" alt="">
-        <h3 class="alfajor">Alfajor</h3>
-      </div>
-    </div>
-  </main>
-  
-  <section class="branco" id="section1">
-    <div class="text-content">
-      <h1>Na <span class="highlight">Melfy</span> quem cria delícias <br />encontra quem ama saborear!</h1>
-      <p>Conectamos quem faz com quem ama, para transformar cada momento em algo doce.</p>
-      <div class="buttons">
-        <button class="btn btn-dark" onclick="window.location.href='confeiteira/login.html'">Quero encantar com meus doces</button>
-        <button class="btn btn-yellow" onclick="window.location.href='login.html'">Quero me deliciar</button>
-      </div>
-    </div>
-    <div class="cake-image">
-      <img src="./img/BoloLading.svg" alt="Bolo delicioso com chocolate" />
-    </div>
-  </section>
-  
-  <section class="amarelo">
-    <h1 class="text">MAIS QUE UMA PLATAFORMA: <br>A MELFY É UM MOVIMENTO</h1>
-    <p class="textp">Valorizamos mulheres empreendedoras e <br>aproximamos quem cria com quem ama saborear.</p>
-    <div class="home-section">
-      <div class="mapa-section">
-        <div class="pesquisa">
-          <input type="text" id="inputLocal" placeholder="Onde você está?" />
-          <button onclick="pesquisar()">Ver confeitarias próximas</button>
-        </div>
-        <div id="mapa" style="width: 900px; height: 450px; border-radius: 10px; margin-top: 20px;"></div>
-      </div>
-    </div>
-  </section>
+                <li class="nav item">
+                    <a href="login.html" class="nav-link">login</a>
+                </li>
 
-  <section class="branco1">
-    <div class="info-section">
-      <div class="info-block">
-        <div class="text">
-          <h2>A sua doçura de <br />empreender começa no <span class="highlight">Melfy!</span></h2>
-          <p>Cadastre sua confeitaria <br />ou sua doceria</p>
-          <button class="btn-gradient">Saiba mais</button>
-        </div>
-        <div class="image">
-          <img src="./img/Confeitaria.svg" alt="Doceria ilustrada" />
-        </div>
-      </div>
-      <div class="info-block reverse">
-        <div class="image">
-          <img src="./img/Comendo Doce.svg" alt="Pessoa segurando doce" />
-        </div>
-        <div class="text">
-          <h2>Você tem fome de<br />um docinho depois de<br />um dia difícil?<br /><span class="highlight">A Melfy te entende</span></h2>
-          <p>Cadastre-se e vem<br />pedir o seu no Melfy!</p>
-          <button class="btn-gradient">Saiba mais</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <div id="footer"></div>
+            </ul>
+            <button id="menu-open-button" class="fas fa-bars" ></button>
+        </nav>
+    </header>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script type="module" src="./js/script.js"></script>
+    <main>
+        <section class="hero-section">
+            <div class="section-content">
+                <div class="hero-details">
+                    <h2 class="title">Os Melhores Doces</h2>
+                    <h3 class="subtitle">Na Melfy uem cria delicias encontra quem ama saborear</h3>
+                    <p class="description">Conectamos quem faz com quem ama, para transformar cada momento em algo doce. </p>
 
+                    <div class="buttons">
+                        <a href="#" class="button order-now">Quero encantar com os meu doces</a>
+                        <a href="#" class="button contact-us">Quero me deliciar</a>
+
+                    </div>
+                </div>
+                    <div class="hero-image-wrapper">
+                        <img src="img/BoloLading.svg" alt="Hero" class="hero-image">
+                    </div>
+                
+            </div>
+        </section>
+
+        <section class="about-section">
+
+            <div class="section-content">
+                <div class="about-image-wrapper">
+                    <img src="img/Melfy-versão final.svg" alt="logo-melfy" class="about-image">
+                </div>
+
+                <div class="about-details">
+                    
+                    
+                    <div class="description-about">
+                  
+                        <h2 class="section-title">Sobre</h2>
+
+                        <p class="text-about"> A Melfy apoia mulheres confeiteiras, ajudando-as a transformar sua paixão pela confeitaria em uma fonte de renda e reconhecimento.</p>
+
+                        <p class="text-about"></p> A missão é dar visibilidade ao talento feminino, expandir negócios e atrair mais clientes de forma prática e acessível.</p>
+
+                        <p class="text-about"></p>Ao comprar na Melfy, além de saborear doces feitos com carinho, você apoia o crescimento de empreendedoras.</p>
+
+                        <p class="text-a'bout"></p>A Melfy é uma comunidade de mulheres unidas pela arte de fazer doces.</p>
+
+                
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="js/script.js"></script>
 </body>
 </html>
