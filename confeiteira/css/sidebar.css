@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root{
+    --color-brown:  #3b0909;
+    --color-rosa_claro: #faf1f4;
+    --color-blue-backgroud:  #e3e9f7;
+    --color-white: #fff;
+    --color-rosa_claro: #db9595;
+    --color-pink: #eb5959;
+
+}
+:root{
+    /* Colors */
+    --color-neutral-1: #fff;
+    --dark-color: #252525;
+    --primary-color: #381010;
+    --color-primary-6: #f3961c;
+    --light-pink-color: #faf4f5;
+    --medium-gray-color: #ccc;
+
+    /* Font size */
+    --font-size-s: 0.9rem;
+    --font-size-n: 1rem;
+    --font-size-m: 1.12rem;
+    --font-size-l: 1.5rem;
+    --font-size-xl: 2rem;
+    --font-size-xxl: 2.3rem;
+
+    /* Font weigth */ 
+    --font-weigth-normal: 400;
+    --font-weigth-medium: 500;
+    --font-weigth-semibold: 600;
+    --font-weigth-bold: 700;
+
+    /* Border radius */
+    --border-radius-s: 8px;
+    --border-radius-m: 30px;
+    --border-radius-circle: 50%;
+
+    /* Site max width*/
+    --site-max-width: 1300px;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-neutral-1);
+}
+
+main {
+    padding: 20px;
+    position: fixed;
+    z-index: 1;
+    padding-left: calc(82px + 20px);
+}
+
+#sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--primary-color);
+    height: 100vh;
+    border-radius: 0px 18px 18px 0px;
+    position: relative;
+    transition: all .5s;
+    min-width: 82px;
+    z-index: 2;
+}
+
+#sidebar_content {
+    padding: 12px;
+}
+
+#user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+#user_avatar {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+#user_infos {
+   
+    display: flex;
+    flex-direction: column;
+}
+
+#user_infos {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+
+#user_infos span:last-child {
+    color: var(--color-primary-6);
+    font-size: 12px;
+}
+
+#side_items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+}
+
+.side-item {
+    border-radius: 8px;
+    padding: 14px;
+    cursor: pointer;
+}
+
+.side-item.active {
+    background-color: var(--color-primary-6);
+}
+
+.side-item:hover:not(.active),
+#logout_btn:hover {
+    background-color: var(--color-neutral-1);
+}
+
+.side-item a {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+}
+
+.side-item.active a {
+    color: #ffffff;
+}
+
+.side-item a i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+}
+
+a:hover,
+ #logout #logout_btn span:hover, 
+ #logout #logout_btn i:hover {
+    color: #3b0909;
+}
+
+
+
+#logout {
+    border-top: 1px solid #e3e9f7;
+    padding: 12px;
+}
+
+#logout_btn {
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border-radius: 8px;
+    text-align: start;
+    cursor: pointer;
+    background-color: transparent;
+}
+
+#logout #logout_btn .item-description{
+    color: #ffffff;
+}
+
+#logout #logout_btn i{
+     color: #ffffff;
+}
+
+#open_btn {
+    position: absolute;
+    top: 30px;
+    right: -10px;
+    background-color:var(--color-primary-6);
+    color: #e3e9f7;
+    border-radius: 100%;
+    width: 20px;
+    height: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+#open_btn_icon {
+    transition: transform .3s ease;
+}
+
+main{
+    transition: transform .3s ease;
+}
+
+.open-sidebar #open_btn_icon {
+    transform: rotate(180deg);
+}
+
+.item-description {
+    width: 0px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    transition: width .6s;
+    height: 0px;
+}
+
+#sidebar.open-sidebar {
+    min-width: 15%;
+}
+
+#sidebar.open-sidebar .item-description {
+    width: 150px;
+    height: auto;
+}
+
+#sidebar.open-sidebar .side-item a {
+    justify-content: flex-start;
+    gap: 14px;
+}
+
+/* Main normal (sidebar fechada) */
+main {
+    
+    transition: margin-left 0.3s ease;
+}
+
+/* Main quando sidebar expandida */
+.sidebar-expanded + main {
+    margin-left: 160px; /* largura da sidebar aberta */
+}
+
+/* Painel administrativo */
+.section_gastos{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.input_meus_gastos{
+    display: flex;
+    gap: 15px;
+}
+
+.input_meus_gastos input, .input_meus_gastos button{
+    padding: 10px;
+    border-radius: 8px;
+    border-color: var(--color-pink);
+
+}
+
+.input_meus_gastos button{
+    background: var(--color-brown);
+    color: var(--color-white);
+    box-shadow: 0 2px 8px var(--color-pink);
+}
+
+table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  margin-top: 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-brown);
+}
+
+thead th {
+  background: var(--color-rosa_claro);
+  color: var(--cor-link);
+
+  padding: 12px 15x;
+  font-weight: var(--font-weigth-bold);
+  border-radius: 12px 12px 0 0;
+  text-align: center;
+  box-shadow: 0 2px 8px var(--color-pink);
+}
+
+tbody tr {
+  background: var(--cor-preco);
+  border-radius: var(--border-radius-s);
+  box-shadow: 0 4px 12px rgba(255, 230, 204, 0.3);
+  padding: 10px;
+  transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--cor-preco-icone);
+  color: #fff;
+}
+
+tbody td {
+  text-align: center;
+  padding: 15px;
+  border: none;
+  vertical-align: middle;
+  font-weight: 600;
+}
+
+tbody td:last-child {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+tbody button {
+  background: var(--cor-botao);
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(74,44,29,0.7);
+  transition: background-color 0.3s ease;
+}
+
+tbody button:hover {
+  background: var(--cor-botao-hover);
+  box-shadow: 0 5px 12px rgba(58,32,20,0.9);
+}
