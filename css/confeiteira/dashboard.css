@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+
+:root{
+    --color-brown:  #3b0909;
+    --color-rosa_claro: #faf1f4;
+    --color-blue-backgroud:  #e3e9f7;
+    --color-white: #fff;
+    --color-rosa_claro: #db9595;
+    --color-pink: #eb5959;
+    --background: #FFFAF3;
+    --card: #FEEDD0;
+}
+:root{
+    /* Colors */
+    --color-neutral-1: #fff;
+    --dark-color: #252525;
+    --primary-color: #381010;
+    --color-primary-6: #f3961c;
+    --light-pink-color: #faf4f5;
+    --medium-gray-color: #ccc;
+
+
+    /* Font size */
+    --font-size-s: 0.9rem;
+    --font-size-n: 1rem;
+    --font-size-m: 1.12rem;
+    --font-size-l: 1.5rem;
+    --font-size-xl: 2rem;
+    --font-size-xxl: 2.3rem;
+
+    /* Font weigth */ 
+    --font-weigth-normal: 400;
+    --font-weigth-medium: 500;
+    --font-weigth-semibold: 600;
+    --font-weigth-bold: 700;
+
+    /* Border radius */
+    --border-radius-s: 8px;
+    --border-radius-m: 30px;
+    --border-radius-circle: 50%;
+
+    /* Site max width*/
+    --site-max-width: 1300px;
+}
+
+body{
+    overflow: hidden;
+}
+.top-cards-div{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.top-cards-div > .card {
+    color: var(--color-brown);
+    background-color: var(--card);
+    border-radius: 10px;
+    font-family: "Poppins";
+    display: flex;
+    gap: 10px; 
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center; 
+    padding: 20px 20px;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+}
+
+.top-cards-div > .card > .icon{
+    background-color: var(--color-primary-6);
+    padding: 10px;
+    border-radius: 50%;
+    color:rgba(255, 255, 255, 0.8);
+    width: 30px;
+    height: 30px;
+
+}
+
+.top-cards-div >.card > .text {
+display: flex;
+flex-direction: column;
+gap:0px;
+font-size: 0.8em;
+}
+
+.top-cards-div >.card > .text > .indicador{
+    font-size: 1.5em;
+    font-weight: var(--font-weigth-medium);
+}
+
+
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 15px;
+}
+    
+.graph1, .graph2, .graph3, .graph4{
+    color: var(--color-brown);
+    background-color: var(--card);
+    border-radius: 10px;
+    font-family: "Poppins";
+    display: flex;
+    gap: 10px; 
+    flex-direction: column;
+    padding: 20px;
+    font-weight: 400;
+    height: min-content;
+}
+
+.graph1 {
+    grid-column: span 3 / span 3;
+    grid-row: span 7 / span 7;
+    min-height: 73vh;
+}
+
+.graph2 {
+    grid-column: span 6 / span 6;
+    grid-row: span 3 / span 3;
+    grid-column-start: 4;
+}
+
+.graph3 {
+    grid-column: span 3 / span 3;
+    grid-row: span 4 / span 4;
+    grid-column-start: 4;
+    grid-row-start: 4;
+}
+
+.graph4 {
+    grid-column: span 3 / span 3;
+    grid-row: span 4 / span 4;
+    grid-column-start: 7;
+    grid-row-start: 4;
+}
+        
+#graph-pedidos{
+    margin: 0;
+    
+    
+}
+
+#graph-vendas-mes{
+
+    max-height: 25vh;
+    width: 100%;
+}

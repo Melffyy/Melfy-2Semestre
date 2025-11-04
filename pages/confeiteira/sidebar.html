@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="../../css/confeiteira/sidebar.css">
+    <title>Sidebar</title>
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar_content">
+            <div class="user">
+                <img src="https://th.bing.com/th/id/OIP.JrV7sG7mGQwwm7vL3wmylAHaHa?o=7rm=3&rs=1&pclass=ImgDetMain&o=7&rm=3" class="user_avatar" alt="Avatar">
+                <p class="user_infos">
+                    <span class="item-description">Dona Lu</span>
+                    <span class="item-description">Adminstração</span>
+                </p>
+            </div>
+
+            <ul class="side_items">
+                <li class="side-item active">
+                    <a href="#"><i class="fa-solid fa-chart-line"></i>
+                        <span class="item-description">Dashboards</span>
+                    </a>
+                </li>
+                <li class="side-item">
+                    <a href="#"><i class="fa-solid fa-user"></i>
+                        <span class="item-description">Vitrine</span>
+                    </a>
+                </li>
+                <li class="side-item">
+                    <a href="#"><i class="fa-solid fa-box"></i>
+                        <span class="item-description">Pedidos</span>
+                    </a>
+                </li>
+                <li class="side-item">
+                    <a href="#"><i class="fa-solid fa-image"></i>
+                        <span class="item-description">Estoque</span>
+                    </a>
+                </li>
+                <li class="side-item">
+                    <a href="#"><i class="fa-solid fa-gear"></i>
+                        <span class="item-description">Chat</span>
+                    </a>
+                </li>
+            </ul>
+
+            <button class="open_btn" id="open_btn">
+                <i class="open_btn_icon fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="logout">
+            <button class="logout_btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="item-description">Logout</span>
+            </button>
+        </div>
+    </nav>
+
+<iframe src="dashboard.html" class="iframe" frameborder="0">
+
+</iframe>
+    <script src="../../js/confeiteira/sidebar.js"></script>
+</body>
+</html>
