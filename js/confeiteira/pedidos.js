@@ -1,56 +1,81 @@
-const pedidos = [
-  { nome: "João Silva", pedido: "#00123", data: "24/05/2025 - 14:32", status: "aguardando" },
-  { nome: "Maria Souza", pedido: "#00124", data: "24/05/2025 - 15:18", status: "aprovado" },
-  { nome: "Pedro Lima", pedido: "#00125", data: "24/05/2025 - 16:03", status: "aprovado" },
-  { nome: "Ana Paula", pedido: "#00126", data: "25/05/2025 - 09:22", status: "rejeitado" },
-  { nome: "Lucas Mendes", pedido: "#00127", data: "25/05/2025 - 10:45", status: "aguardando" },
-];
+// Seleciona as colunas
+const emAberto = document.querySelectorAll('.column')[0]; // primeira coluna
+const emPreparo = document.querySelectorAll('.column')[1]; // segunda coluna
+const emEntrega = document.querySelectorAll('.column')[2]; // terceira coluna
 
-const cores = ["#fff8a6", "#a6f0ff", "#ffa6a6", "#a6ffa6", "#f0a6ff"];
-
-function criarPostIt(pedido, index) {
-  const a = document.createElement("a");
-  a.href = "detalhesPedido.html";
-  a.className = "post-it";
-
-  a.classList.add(index % 2 === 0 ? "left" : "right");
-
-  a.style.backgroundColor = cores[index % cores.length];
-  
-  a.innerHTML = `
-    <h3>${pedido.nome}</h3>
-    <p><strong>Pedido:</strong> ${pedido.pedido}</p>
-    <p><strong>Data/Hora:</strong> ${pedido.data}</p>
-    <p class="status ${pedido.status}">${statusEmoji(pedido.status)} ${statusTexto(pedido.status)}</p>
-  `;
-
-  return a;
+// Função para mover card
+function moverCard(card, destino) {
+    destino.appendChild(card);
 }
 
-function statusEmoji(status) {
-  switch (status) {
-    case "aguardando": return "⏳";
-    case "aprovado": return "✅";
-    case "rejeitado": return "❌";
-    default: return "";
-  }
+// Event listener para todos os botões
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button'); // garante que é um botão
+    if (!btn) return;
+
+    const card = btn.closest('.card');
+    if (!card) return;
+
+    // Em aberto → Em preparo
+    if (btn.classList.contains('accept')) {
+        moverCardComAnimacao(card, emPreparo);
+        // altera botão: remove aceitar/recusar e adiciona Liberar entrega e Cancelar
+        const buttonsDiv = card.querySelector('.buttons');
+        buttonsDiv.innerHTML = `
+            <button class="deliver">Liberar entrega</button>
+            <button class="cancel">Cancelar</button>
+        `;
+    }
+
+    // Em preparo → Em entrega
+    else if (btn.classList.contains('deliver') && card.parentElement === emPreparo) {
+        moverCardComAnimacao(card, emEntrega);
+        // altera botão: apenas Finalizar pedido
+        const buttonsDiv = card.querySelector('.buttons');
+        buttonsDiv.innerHTML = `
+            <button class="finalize">Finalizar pedido</button>
+        `;
+    }
+
+    // Em entrega → Finalizar pedido
+    else if (btn.classList.contains('finalize')) {
+        removerCardComAnimacao(card); // remove card da tela
+    }
+
+    // Recusar ou Cancelar
+    else if (btn.classList.contains('reject') || btn.classList.contains('cancel')) {
+        removerCardComAnimacao(card);
+    }
+})
+function removerCardComAnimacao(card) {
+    card.classList.add('animar-saida'); 
+
+    setTimeout(() => {
+        card.remove(); 
+    }, 300); 
 }
 
-function statusTexto(status) {
-  switch (status) {
-    case "aguardando": return "Em análise";
-    case "aprovado": return "Aprovado";
-    case "rejeitado": return "Rejeitado";
-    default: return "";
-  }
-}
+function moverCardComAnimacao(card, destino) {
+    // animação de saída
+    card.classList.add('animar-saida');
 
-function init() {
-  const container = document.getElementById("quadro-pedidos");
-  pedidos.forEach((pedido, index) => {
-    const postIt = criarPostIt(pedido, index);
-    container.appendChild(postIt);
-  });
-}
+    // espera a animação terminar
+    setTimeout(() => {
+        card.classList.remove('animar-saida');
+        card.classList.add('animar-entrada');
+        
+        destino.appendChild(card); // move o card
 
-window.onload = init;
+        // ativa a entrada após alguns milissegundos
+        requestAnimationFrame(() => {
+            card.classList.add('animar-ativo');
+        });
+
+        setTimeout(() => {
+            card.classList.remove('animar-entrada', 'animar-ativo');
+        }, 300);
+    }, 200); 
+}
+;
+
+

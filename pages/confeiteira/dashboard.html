@@ -42,7 +42,7 @@
         <div class="icon"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-alert-triangle"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 1.67c.955 0 1.845 .467 2.39 1.247l.105 .16l8.114 13.548a2.914 2.914 0 0 1 -2.307 4.363l-.195 .008h-16.225a2.914 2.914 0 0 1 -2.582 -4.2l.099 -.185l8.11 -13.538a2.914 2.914 0 0 1 2.491 -1.403zm.01 13.33l-.127 .007a1 1 0 0 0 0 1.986l.117 .007l.127 -.007a1 1 0 0 0 0 -1.986l-.117 -.007zm-.01 -7a1 1 0 0 0 -.993 .883l-.007 .117v4l.007 .117a1 1 0 0 0 1.986 0l.007 -.117v-4l-.007 -.117a1 1 0 0 0 -.993 -.883z" /></svg></div>
         
          <div class="text">
-          <span class="indicador">0</span> Alertas de estoque
+          <span class="indicador">1</span> Alertas de estoque
          
         </div>
       </div>
@@ -54,7 +54,7 @@
         <div class="dashboard-grid">
                     <div class="graph1" >
                         <span class="title">Vendas por Produtos</span>
-                        <canvas id="graph-vendas-produto"></canvas>
+                        <canvas id="graph-vendas-produto" style="margin-top:20px"></canvas>
                     </div>
                     <div class="graph2">
                           <span class="title">Vendas por mês do ano</span>
@@ -62,10 +62,10 @@
                     </div>
                     <div class="graph3">
                           <span class="title">Pedidos por Status</span>
-                        <canvas id="graph-pedidos"></canvas>
+                        <canvas id="graph-pedidos" style="margin:0; padding:0; max-height:28vh;"></canvas>
                     </div>
-                    <div class="graph4">  <span class="title">Estoque principal</span>
-                        <canvas id="graph-estoque"></canvas></div>
+                    <div class="graph4">  <span class="title">Estoque Crítico</span>
+                        <canvas id="graph-estoque" style="min-height:28vh;"></canvas></div>
            
     
         </div>
@@ -80,19 +80,19 @@
 const vendasProduto = document.getElementById('graph-vendas-produto')
 
 new Chart(vendasProduto, {
-  type: 'pie', // Muda o tipo para pizza
+  type: 'pie', 
   data: {
     labels: ['Produto A', 'Produto B', 'Produto C', 'Produto D', 'Produto E', 'Produto F'],
     datasets: [{
       label: 'Vendas por Produto',
-      data: [12, 19, 3, 5, 2, 3], // valores de vendas
+      data: [12, 19, 3, 5, 2, 3], 
       backgroundColor: [
-        '#FF6384',
-        '#36A2EB',
-        '#FFCE56',
-        '#4BC0C0',
-        '#9966FF',
-        '#FF9F40'
+                '#3D2217',
+                '#D36900',
+                '#FEB022',
+                '#FF6D01',
+                '#3D2217',
+                '#D36900',
       ],
       borderColor: '#fff',
       borderWidth: 1
@@ -169,16 +169,19 @@ const pedidosStatus = document.getElementById('graph-pedidos')
 new Chart(pedidosStatus, {
     type: 'doughnut',
     data: {
+       
         labels: ['Em aberto', 'Em andamento', 'Em entrega', 'Finalizados'],
         datasets: [{
-            data: [5, 10, 7, 15], // valores exemplo
+            data: [5, 10, 7, 15], 
             backgroundColor: [
-                '#FF6384',
-                '#36A2EB',
-                '#FFCE56',
-                '#4BC0C0'
-            ]
+                '#3D2217',
+                '#D36900',
+                '#FEB022',
+                '#FF6D01'
+            ],
+              borderWidth: 0
         }]
+        
     },
     options: {
         plugins: {
@@ -191,6 +194,54 @@ new Chart(pedidosStatus, {
 });
 
 
+
+  const ctx = document.getElementById('graph-estoque');
+
+    const data = {
+      labels: ['Confeito', 'Açucar', 'Chocolate', 'Leite'],
+      datasets: [{
+        label: 'Quantidade em estoque',
+        data: [2, 2, 1, 1],
+        backgroundColor: [
+                '#3D2217',
+                '#D36900',
+                '#FEB022',
+                '#FF6D01',
+                '#3D2217',
+        ],
+        borderWidth: 0
+      }]
+    };
+
+    const options = {
+      indexAxis: 'y', 
+      scales: {
+        x: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: 'Quantidade'
+          }
+        },
+       
+      },
+      plugins: {
+        legend: {
+          display: false
+        }
+      }
+    };
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: data,
+      options: options
+    });
+
+    
+window.addEventListener('load', () => {
+    document.body.classList.add('animado');
+});
 </script>
 </body>
 </html>
