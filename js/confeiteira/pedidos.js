@@ -3,6 +3,24 @@ const emAberto = document.querySelectorAll('.column')[0]; // primeira coluna
 const emPreparo = document.querySelectorAll('.column')[1]; // segunda coluna
 const emEntrega = document.querySelectorAll('.column')[2]; // terceira coluna
 
+localStorage.setItem("tokenLoja", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwicm9sZSI6ImxvamEiLCJpYXQiOjE3NjI0Mjc3OTR9.o8tAt4R0Jng0OzyFC6rBpKR0KbvJpB2Evj7U1h1-xig")
+
+console.log(localStorage)
+document.addEventListener('DOMContentLoaded', async () =>{
+    try{
+        const pedidos = await fetch("https://melfy-backend-production.up.railway.app/pedidos", {
+    method: "GET",
+    headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + localStorage.getItem("tokenLoja")
+    },
+    });
+    console.log(await pedidos.json());
+    }catch(err){
+        console.log(err)
+    }
+})
+
 // Função para mover card
 function moverCard(card, destino) {
     destino.appendChild(card);
