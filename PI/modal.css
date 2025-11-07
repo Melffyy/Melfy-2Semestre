@@ -1,0 +1,139 @@
+:root {
+  --bg:#fff9f1;
+  --card:#fff;
+  --card-hover:#ffedb5;
+  --accent-yellow:#FFD868;
+  --accent-yellow-2:#FFC43D;
+  --brown:#6B3F2A;
+  --brown-2:#4a2b1d;
+  --muted:#8a6f5e;
+  --success:#23cf71;
+  --success-2:#38ca7a;
+  --danger:#FF6B6B;
+  --glass:rgba(255,255,255,0.7);
+  --shadow:0 8px 20px rgba(106,72,43,0.12);
+  --radius:14px;
+  --radius-sm:10px;
+}
+body{
+ margin: 0;
+ padding: 10px;
+ /* font-family: "Comfortaa", sans-serif; */
+ font-family: "Nunito", sans-serif;
+  
+}
+.calda_fofo{
+    margin: 0;
+    width: 700px;
+}
+h1{
+    margin-top: -40px;
+    text-align: center;
+    font-weight: 800;
+    color: var(--brown-2);
+}
+.modal{
+   
+    margin: auto ;
+   
+    width: 700px;
+    height: 900px;
+    background-color: var(--bg);
+ 
+}
+#modal_cartao{
+    
+    margin-left: auto;
+    margin-right:auto ;
+    margin-top: 10px;
+    padding-bottom: 10px;
+    width: 600px;
+    height: 300px;
+    background: var(--card);
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 25px;
+    border: 1px solid var(--accent-yellow);
+    box-shadow: var(--shadow);
+}
+
+
+.subtitulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 30px; /* <-- Adicionado */
+  color: var(--brown-2);
+  text-shadow: var(--shadow);
+  
+}
+.subtitulo .tipo_cartao{
+font-weight:700;
+}
+
+
+.inserir_dados .cartao_tipos .cartao .selecionar {
+  border: 2px solid var(--accent-yellow);
+
+}
+
+input.selecionar {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--accent-yellow);
+  border-radius: 50%;
+  background-color: var(--bg);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+input.selecionar:checked {
+  background-color: var(--accent-yellow);
+}
+
+
+.inserir_dados{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px;
+    
+}
+
+
+.inserir_dados input{
+    /* background: var(--bg); */
+    border-radius: 30px;
+    padding-left: 30px;
+    border: none;
+    height: 30px;
+    border: 1px solid var(--accent-yellow);
+    box-shadow: var(--shadow);
+    
+}
+
+.inserir_dados .nome{
+    width: 300px; 
+}
+
+.inserir_dados .numero{
+    width: 500px;   
+}
+
+.subdados input{
+    width: 100px;
+   
+}
+.cartao_tipos{
+    display: flex;
+    gap: 40px;
+    padding-left: 20px;
+    color: var(--brown-2);
+}
+.cartao{
+    display: flex;
+    align-items: center;
+    font-weight: 900;
+
+}
