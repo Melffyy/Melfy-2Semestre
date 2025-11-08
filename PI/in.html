@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento</title>
+    <link rel="stylesheet" href="pagamento.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="modal">
+        <img class="calda_fofo" src="calda.svg" alt="calda">
+        <h1>Como deseja pagar ?</h1>
+
+        <!-- BOTÕES DE OPÇÃO -->
+        <div class="container_opcao">
+            <button class="opcao" id="btn_cartao">
+                <h3 class="titulo">Cartão</h3>
+                <i class="fa-solid fa-angle-right"></i>
+            </button>
+            <!-- MODAL CARTÃO -->
+            <div id="modal_cartao" class="modal_tipo">
+                <div class="subtitulo">
+                    <h2 class="tipo_cartao">Visa - Crédito</h2>
+                    <span class="dados_cartao">****7634</span>
+                    <input class="selecionar" type="checkbox">
+                </div>
+                <div class="inserir_dados">
+                    <input class="nome" type="text" placeholder="Nome">
+                    <input class="numero" type="text" placeholder="Número">
+                    <div class="subdados">
+                        <input type="date" placeholder="Data">
+                        <input type="text" placeholder="CVV">
+                    </div>
+                    <div class="cartao_tipos">
+                        <div class="cartao">
+                            <span>Débito</span>
+                            <input class="selecionar" type="checkbox">
+                        </div>
+                        <div class="cartao">
+                            <span class="tipo_cartao">Crédito</span>
+                            <input class="selecionar" type="checkbox">
+                        </div>
+                    </div>
+                </div>    
+            </div>
+
+            <button class="opcao" id="btn_pix">
+                <h3 class="titulo">Pix</h3>
+                <i class="fa-solid fa-angle-right"></i> 
+            </button>
+            <!-- MODAL PIX -->
+            <div id="modal_pix" class="modal_tipo">
+                <button class="btn_pix">
+                    Copie e Cole <i class="fa-regular fa-clone"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- SEÇÃO DE INFORMAÇÕES -->
+        <div class="info">
+            <aside class="conteudo">
+                <h4 class="titulo_menor">Calcule o frete</h4>
+                <input type="text" class="cep" placeholder="CEP">
+                <div class="dados">
+                    <span>Valor:</span>
+                    <span>R$: 20,00</span>
+                </div>
+            </aside>
+
+            <aside>
+                <div class="conteudo">
+                    <div>
+                        <span>Subtotal</span>
+                        <span id="subtotal">R$ 0,00</span>
+                    </div>
+                    <div>
+                        <span>Frete</span>
+                        <span id="taxa-entrega">Gratuito</span>
+                    </div>
+                    <span>Total</span>
+                    <span id="total">R$ 0,00</span>
+
+                    <button class="btn-compra">Pagar</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+   
+
+    <script src="pagamento.js"></script>
+</body>
+</html>
