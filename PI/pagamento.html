@@ -5,17 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="pagamento.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
 
 </head>
 <body>
-     <div class="modal">
-        <img class="calda_fofo" src="calda.svg" alt="calda">
-        <h1>Como deseja pagar ?</h1>
-        
-        <label for class="tipos_pagamento">
-            div
+    <div class="modal">
+       <img class="calda_fofo" src="calda.svg" alt="calda">
+       <h1>Como deseja pagar ?</h1>
+       <div class="container_opcao">
+           <button class="opcao">
+               <h3 class="titulo"> Cartão</h3>
+               <i class="fa-solid fa-angle-right"></i>
+           </button>
+
+           <button class="opcao">
+               <h3 class="titulo"> Pix</h3>
+               <i class="fa-solid fa-angle-right"></i> 
+           </button>
+       </div>
+
+       <div class="info">
+           <aside class="conteudo">
+               <h4 class="titulo_menor"> Calcule o frete</h4>
+               <input type="text" class="cep" placeholder="CEP">
+               <div class="dados">
+                   <span>Valor:</span>
+                   <span>R$: 20,00</span>
+                </div>
+           </aside>
+            <aside>
+                  <div class="conteudo">
+                    <div>
+                      <span>Subtotal</span>
+                      <span id="subtotal">R$ 0,00</span>
+                    </div>
+                    <div>
+                      <span>Frete</span>
+                      <span id="taxa-entrega">Gratuito</span>
+                    </div>
+                    <span>Total</span>
+                    <span id="total">R$ 0,00</span>
+                   
+                    <button class="btn-compra" onclick="abrirModalCompra()">Pagar</button>
+                  </div>
+                
+            </aside>
+
         </div>
-     </div>
+    </div>
+    
+    
+       
 
 </body>
 </html>

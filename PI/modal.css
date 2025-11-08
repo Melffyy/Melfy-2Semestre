@@ -22,6 +22,7 @@ body{
  font-family: "Nunito", sans-serif;
   
 }
+/* Modal exterior */
 .calda_fofo{
     margin: 0;
     width: 700px;
@@ -35,12 +36,14 @@ h1{
 .modal{
    
     margin: auto ;
-   
+    padding-bottom:  50px; ;
     width: 700px;
-    height: 900px;
+    max-height: 900px;
     background-color: var(--bg);
  
 }
+
+/* Modal Cartão */
 #modal_cartao{
     
     margin-left: auto;
@@ -54,6 +57,7 @@ h1{
     border-radius: 25px;
     border: 1px solid var(--accent-yellow);
     box-shadow: var(--shadow);
+    
 }
 
 
@@ -67,29 +71,29 @@ h1{
   
 }
 .subtitulo .tipo_cartao{
-font-weight:700;
+    font-weight:700;
 }
 
 
 .inserir_dados .cartao_tipos .cartao .selecionar {
-  border: 2px solid var(--accent-yellow);
-
+    border: 2px solid var(--accent-yellow);
+    
 }
 
 input.selecionar {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
-  border: 2px solid var(--accent-yellow);
-  border-radius: 50%;
-  background-color: var(--bg);
-  cursor: pointer;
-  transition: 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-yellow);
+    border-radius: 50%;
+    background-color: var(--bg);
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 input.selecionar:checked {
-  background-color: var(--accent-yellow);
+    background-color: var(--accent-yellow);
 }
 
 
@@ -123,7 +127,7 @@ input.selecionar:checked {
 
 .subdados input{
     width: 100px;
-   
+    
 }
 .cartao_tipos{
     display: flex;
@@ -135,5 +139,39 @@ input.selecionar:checked {
     display: flex;
     align-items: center;
     font-weight: 900;
+    
+}
 
+/* ModalPix */
+#modal_pix{
+    display: flex;
+    margin-left: auto;
+    margin-right:auto ;
+     margin-top: 10px;
+    /* padding-bottom: 10px; */ 
+    width: 600px;
+    height: 100px;
+    background: var(--card);
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+    border-radius: 25px;
+    border: 1px solid var(--accent-yellow);
+    box-shadow: var(--shadow);
+    align-items: center;
+    justify-content: center;
+}
+
+.btn_pix{
+    background: var(--card);
+    width: 500px;
+    border-radius: 30px;
+    height: 30px;
+    border: 1px solid var(--accent-yellow);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+   
+.modal_tipo {
+  display: none;
+  margin: 20px auto;
+  transition: 0.3s;
 }
