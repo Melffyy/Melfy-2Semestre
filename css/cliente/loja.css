@@ -7,12 +7,13 @@ main {
 .main-container {
   max-width: 1080px;       
   margin: 0 auto;           
-  padding: 30px;      
+  padding: 20px 50px;      
   background-color: #fff9f052; 
   border-radius: 20px;  
   box-shadow: 0 6px 20px rgba(0,0,0,0.2); 
   box-sizing: border-box;
 }
+
 .banner {
   width: 100%;               
   max-width: 1080px;        
@@ -40,7 +41,6 @@ main {
 .header-loja{
   display: flex;
   margin-top: 20px;
-  gap: -10px;
   padding-left: 30px;
 }
 
@@ -50,6 +50,8 @@ main {
   border-radius: 50%;
   margin-right: 8px;
   background-color: #ffffff;
+  border: 3px solid #57322411;
+  box-shadow: var( --shadow);
 }
 
 .detalhes {
@@ -62,7 +64,9 @@ main {
 .detalhes h2 {
   margin: 0;
   font-size: 28px;
-  color: var(--cor-nome);
+  color: var(--cor-link);
+  margin-top: 20px;
+  font-family: "Nunito", sans-serif;
 }
 
 .detalhes .avaliacoes{
@@ -71,6 +75,7 @@ main {
   font-size: 20px;
   color: var(--cor-contraste);
   margin-left: 30px;
+  margin-top: 20px;
 }
 
 .detalhes .ver-mais {
@@ -79,7 +84,7 @@ main {
   font-weight: bold;
   display: inline-block;
   color: var(--cor-link);
-  margin-left: 800px;
+  margin-left: 780px;
   margin-top: -80px;
   font-size: 20px;
 }
@@ -104,15 +109,17 @@ main {
 }
 
 .destaques h3 {
-  font-size: 34px;
   margin-bottom: 20px;
-  color: var(--cor-nome);
   text-align: center; 
+  font-family: "Nunito", sans-serif;
+  color: var(--cor-link);
+  font-size: 28px;
+  font-weight: 700;
 }
 
 .container {
-  width: 650px;
-  height: 380px;
+  width: 520px;
+  height: 340px;
   background-color: #614017;
   margin: 0 auto;
   padding: 20px;
@@ -135,7 +142,7 @@ main {
 .produtos {
   display: flex;
   justify-content: center;
-  gap: 30px;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
@@ -143,7 +150,7 @@ main {
   background-color: #fff9f0;
   border-radius: 12px;
   padding: 15px;
-  width: 260px;
+  width: 200px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -205,95 +212,12 @@ main {
 }
 
 .lista-produtos{
-  font-family: "Istok Web", sans-serif;
-  margin-top: 40px;
-  padding-left: 70px;
-}
-
-.cards-wrapper {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 30px;
-    padding: 70px;
-    padding-top: 10px;
-}
-
-.card{
-  height: 300px;
-  width: 220px;
-  background-color: var(--cor-card);
-  border-radius: 16px;
-  padding: 10px;
-  font-family: 'Arial', sans-serif;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  color: #fff;
-}
-
-.card:hover {
-  transform: translateY(-10px) scale(1.02);
-  background-color: var(--cor-hover-card);
-  box-shadow: 0 12px 30px var(--cor-glow);
-}
-
-.border-card{
-  border: 2px solid rgba(255, 255, 255, 0.288);
-  border-radius: 16px;
-  padding: 6px;
-  background-color: rgba(255, 255, 255, 0.062);
-}
-
-.imagem-produto {
-  width: 170px;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  margin-left: 18px;
-  margin-top: 10px;
-  max-height: 180px; 
-}
-
-.card:hover .descricao h3,
-.card:hover .descricao .h3menor {
+  font-family: "Nunito", sans-serif;
   color: var(--cor-link);
-}
-  
-.descricao h3 {
-  font-size: 18px;
-  color: white;
-  text-align: center;
-  margin: 0;
-}
-
-.descricao .h3menor{
-  font-size: 16px;
-  color: var(--cor-preco);;
-  margin: 0;
-}
-  
-.descricao p {
-  font-size: 13px;
-  color: var(--cor-preco);
-  margin: 4px 0 12px;
-  text-align: center;
-  font-weight: 500;
-}
-  
-.footerNovidades {
-  display: flex;
-  text-align: center;
-}
-  
-.preco {
-  display: flex;
- text-align: center;
-  gap: 4px;
-  color: white;
-}
-  
-.icone-preco {
-  font-weight: bold;
-  font-size: 18px;
-}
-
-.valor {
-  font-size: 16px;
+  font-size: 20px;
+  margin-left: 90px;
+  padding-top: 20px;
+  margin-bottom: -20px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }

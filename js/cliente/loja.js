@@ -20,6 +20,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const produtosDaLojaLogada = produtos.filter(p => parseInt(p.idLoja) === idLojaAtual);
 
+  function formatarPreco(valor) {
+    return parseFloat(valor).toFixed(2).replace('.', ',');
+  }
+
   function renderizarProdutosDestaques(produtos) {
     produtosWrapper.innerHTML = '';
     if (!produtos.length) {
@@ -50,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const card = document.createElement('div');
       card.classList.add('card');
       card.innerHTML = `
-        <div class="border-card">
+       <div class="border-card">
           <img src="${produto.foto}" alt="Imagem do Produto" class="imagem-produto" />
           <div class="descricao">
             <h3>${produto.nome}</h3>
@@ -59,11 +63,16 @@ document.addEventListener("DOMContentLoaded", function () {
           <div class="footerNovidades">
             <div class="preco">
               <span class="icone-preco">R$</span>
-              <span class="valor">${produto.preco}</span>
+              <span class="valor">${formatarPreco(produto.preco)}</span>
             </div>
           </div>
+          <button class="btn-carrinho">
+            <span>Adicionar ao carrinho </span>
+            <i class="fas fa-shopping-bag"></i>
+          </button>
         </div>
       `;
+
       card.querySelector('.border-card').style.cursor = 'pointer';
       card.querySelector('.border-card').addEventListener('click', () => {
         openModal(produto, lojas, { loja: 'loja.html' });
