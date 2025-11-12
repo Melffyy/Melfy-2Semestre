@@ -49,12 +49,6 @@ body.animado {
 
 
 
-.header h1 {
-    font-size: 1.4em;
-    font-weight: 600;
-    color: #3f2c2c;
-    margin-top:5px ;
-}
 .header input {
     padding: 5px 10px;
     border-radius: 5px;
@@ -181,13 +175,13 @@ body.animado {
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #888;
+  color: #ff8181;
   cursor: pointer;
   transition: color 0.3s;
 }
 
 .search-box i:hover {
-  color: #3D2217;
+  color: #ff986f;
 }
 
 .divisoria {

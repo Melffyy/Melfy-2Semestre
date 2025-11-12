@@ -1,38 +1,67 @@
 
-.search-bar {
-  display: flex;
-  justify-content: center;
-  padding: 10px;
-  padding-top: 90px;
-}
-  
-.search-bar input {
-  transition: box-shadow 0.3s ease;
-  width: 600px;
-  padding: 15px;
-  border-radius: 20px;
-  border: 1px solid #ffdd99;
-  background-color: #fffaf0;
+body {
+  padding-right: 40px; /* cria um espaço interno à esquerda */
+  box-sizing: border-box;
 }
 
-.search-bar input:focus {
-  box-shadow: 0 0 12px var(--cor-preco-icone);
-  outline: none;
+.header {
+    display: flex;
+    margin-bottom: 0px;
+    background-color: #FEEDD0;
+    width: 100%;
+    height: 60px;
+    border-radius:20px;
+    padding:10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-right: 20px;
+    align-items: center;
+    padding: 100px 40px; /* diminui o espaço interno do header */
+/* reduz o espaço em cima */
 }
 
-.iconsearch{
+.header h1 {
+  color: #5D2B00;
+}
+
+.search-box input {
+  width: 250px; /* opcional: diminui a barra de pesquisa */
+  height: 28px; /* deixa mais compacta */
+  font-size: 14px;
+}
+
+.search-box {
+  position: relative;
   display: inline-block;
-  padding: 12px 22px;
-  color: var(--cor-link);
-  margin-left: -65px;
-  cursor: pointer;
-  transition: transform 0.3s ease;
 }
 
-.iconsearch:hover {
-  transform: scale(1.2) rotate(5deg);
+.search-box input {
+  width: 300px;
+  height: 33px;
+  background-color: #FFFAF3;
+  border-radius: 20px;
+  font-size: 16px;
+  border: none;
+  outline:none;
+  border-radius: 8px;
+  margin: 100px;
+  color:#3f2c2c
 }
-  
+
+.search-box i {
+  position: absolute;
+  right: 112px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #582a04;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.search-box i:hover {
+  color: #ff986f;
+}
+  /* carda */
 .cards-wrapper {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -42,20 +71,18 @@
 }
 
 .card{
-    height: 310px;
-    width: 220px;
-    background-color: var(--cor-laranja);
-    border-radius: 16px;
-    padding: 10px;
-    font-family: 'Arial', sans-serif;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    color: #fff;
+  background: #FFFDED;
+   border-radius: 15px;
+  box-shadow: 0 2px 6px rgba(255, 147, 46, 0.25);
+  width: 173px;
+  padding: 1px;
+  text-align: left;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .card:hover {
-  transform: translateY(-10px) scale(1.02);
-  background-color: var(--cor-ativa2);
-  box-shadow: 0 12px 30px var(--cor-glow);
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(255, 147, 46, 0.35);
 }
 
 .border-card{
@@ -65,20 +92,13 @@
     background-color: rgba(255, 255, 255, 0.062);
 }
   
-.headerNovidade {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-}
-  
 .imagem-produto {
-    margin-top: 20px;
-    width: 150px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    margin-left: 25px;
-    min-height: 150px;
-    max-height: 150px;
+    display: block;
+  margin: 0 auto;
+  width: 153px;
+  height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
 } 
 
 .card:hover .descricao h3,
@@ -88,19 +108,19 @@
 
 .descricao h3 {
     font-size: 18px;
-    color: white;
-    margin: 0;
+    color: rgb(93, 39, 4);
+    margin: 1;
 }
 
 .descricao .h3menor{
     font-size: 16px;
-    color: white;
+    color: rgb(255, 170, 170);
     margin: 0;
 }
   
 .descricao p {
     font-size: 13px;
-    color: var(--cor-preco);
+    color: #7f2906;
     margin: 4px 0 12px;
 }
 
@@ -118,8 +138,8 @@
 .preco {
     display: flex;
     align-items: center;
-    gap: 4px;
-    color: white;
+  
+    color: rgb(64, 43, 4);
 }
   
 .icone-preco {
@@ -130,10 +150,11 @@
 .valor {
     font-size: 16px;
 }
-  
+  /* fim cards */
+
 .botao-editar {
     background-color: var(--cor-botao);
-    color: white;
+    color: rgb(239, 23, 23);
     border: none;
     border-radius: 8px;
     padding: 8px 12px;
@@ -143,7 +164,307 @@
     padding-left: 10px;
     margin-left: 60px;
 }
-  
-.botao-editar:hover {
-    background-color: var(--cor-botao-hover);
+  /* editar os produtos */
+/* --- Estilos do Modal (Pop-up) Aprimorados --- */
+/* === MODAL BASE === */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+/* === CONTEÚDO DO MODAL === */
+.modal-content {
+  background: #fffaf3;
+  border-radius: 20px;
+  padding: 30px 40px;
+  width: 95%;
+  max-width: 700px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  color: #5b3a1a;
+  animation: fadeIn 0.4s ease;
+  font-family: 'Istok Web', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px; /* Aumenta um pouco para melhor usabilidade */
+    cursor: pointer;
+    color: #5D2B00; /* Cor do X alinhada ao texto */
+}
+
+/* --- Layout Principal e Imagem (Upload) --- */
+.form-container-split {
+    display: flex;
+    gap: 30px; /* Aumenta o espaço entre a imagem e o formulário */
+    align-items: flex-start;
+}
+
+.upload-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Essencial para o posicionamento do botão de lixeira */
+}
+
+/* Estilo para a Imagem / Upload Box Carregado */
+.upload-box {
+    /* Ajustado para ser mais flexível e parecer com o container da imagem */
+    display: block; 
+    position: relative; 
+    width: 250px; /* Tamanho visual da imagem */
+    height: 250px;
+    border-radius: 10px; 
+    overflow: hidden; /* Importante para cortar a imagem na borda */
+    cursor: pointer;
+    /* Fundo neutro. Se a imagem estiver carregada, este fundo não aparece. */
+    background-color: #f7f7f7; 
+    transition: 0.3s;
+}
+
+/* Adicionando estilo para o botão de lixeira na imagem (se o ícone for um button) */
+.delete-image-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    color: #5D2B00;
+    font-size: 16px;
+    z-index: 10;
+}
+
+
+.info-section {
+    flex: 2;
+}
+
+/* --- Seção de Botões Aprimorados --- */
+.buttons {
+    display: flex;
+    justify-content: left; /* Alinhar à direita para melhor hierarquia */
+    gap: 5px;
+    margin-top: 5px; /* Mais espaço acima */
+} 
+
+.buttons button {
+    padding: 12px 25px; /* Aumenta um pouco o padding para botões melhores */
+    border: none;
+    border-radius: 8px; /* Arredondamento suave */
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.2s;
+}
+
+
+
+/* Botão Salvar (Cor Marrom Escura da Imagem) */
+.button-save {
+    background-color: #9C5E35; /* Marrom escuro */
+    color: white;
+    /* Padding e border-radius já definidos acima */
+}
+
+/* Adicionar um hover simples para o botão Salvar */
+.button-save:hover {
+    background-color: #5D2B00;
+}
+
+/* --- Media Queries (Mantenha a responsividade) --- */
+@media (max-width: 768px) {
+    .form-container-split {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .upload-section {
+        /* Centraliza o upload box em telas menores */
+        display: flex; 
+        justify-content: center;
+    }
+    
+    .upload-box {
+        width: 100%; 
+        max-width: 250px;
+        height: 200px;
+    }
+}
+/* --- ESTILOS PARA CAIXA DE TEXTO (FLOATING INPUT) --- */
+
+
+/* 1. Contêiner para o Efeito */
+.floating-input {
+  position: sticky; /* Necessário para posicionar a label */
+    margin-bottom: 1px; /* Adiciona espaço entre os grupos de input */
+}
+
+/* 2. Estilo Padrão dos Inputs/Seleções/Textareas */
+.floating-input input,
+.floating-input textarea,
+.floating-input select {
+    width: 100%; /* Ocupa 100% da seção de informações */
+    border: 1px solid #d8c7b0;
+    border-radius: 8px; /* Borda mais suave */
+    padding: 12px 10px 4px 10px; /* Mais padding no topo para o texto flutuante */
+    font-size: 15px;
+    outline: none;
+    background-color: #fffaf3;
+    color: #5b3a1a;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: none;
+}
+
+/* 3. Estilo da Label Flutuante */
+.floating-input label {
+    position: absolute;
+    left: 10px;
+    top: 0%; /* Centraliza verticalmente no início */
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: #9C5E35; /* Cor da label */
+    pointer-events: none; /* Permite clicar no input através da label */
+    transition: 0.2s ease-out;
+    background-color: #fffaf3; /* Cor do fundo do modal */
+    padding: 0 5px; /* Adiciona padding para que a label "corte" o border */
+}
+
+/* 4. Efeito Flutuar e Foco */
+
+/* Quando o input está focado OU já tem conteúdo (usando :not(:placeholder-shown) e input[type="file"] */
+.floating-input input:focus ~ label,
+.floating-input input:not([value=""]):not([value^=" "]) ~ label, /* Se tiver valor (preenchido) */
+.floating-input textarea:focus ~ label,
+.floating-input textarea:not(:empty) ~ label,
+.floating-input select:focus ~ label,
+.floating-input select:not([value=""]) ~ label {
+    top: 0; /* Move para o topo */
+    transform: translateY(-50%); /* Ajusta para ficar no meio da borda */
+    font-size: 12px; /* Reduz o tamanho da fonte */
+    color: #B47A3C; /* Cor da label em foco */
+    font-weight: 600;
+}
+
+
+/* 5. Foco na Borda do Campo */
+.floating-input input:focus,
+.floating-input textarea:focus,
+.floating-input select:focus {
+    border-color: #B47A3C; /* Cor marrom suave ao focar */
+    box-shadow: 0 0 0 1px #B47A3C;
+}
+
+/* Cor de fundo para o texto que flutua no select */
+.floating-input select:not([value=""]) ~ label {
+    top: 0;
+    transform: translateY(-50%);
+    font-size: 12px;
+}
+/* fim do editar produtos */
+
+/* botoes para abrir a janela */
+.menu-btn {
+  background-color: #ffc107; /* Cor amarela do ícone */
+  border: none;
+  border-radius: 50%;
+   border: 1px solid rgb(63, 26, 0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0);
+  width: 25px;
+  height: 25px;
+  font-size: 18px;
+  color: #5D2B00;
+  cursor: pointer;
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 5;
+}
+
+/* botoes para abrir a janela */
+.menu {
+  display: none;
+  position: absolute;
+  top: 30px;
+  right: 10px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 130px;
+  z-index: 10;
+}
+
+/* botoes para abrir a janela */
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 5px 0;
+}
+
+
+/* botoes para abrir a janela */
+.menu li {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #5D2B00;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.menu li:hover {
+  background-color: #fff6e0;
+}
+
+.card {
+  position: relative;
+}
+
+/* 1. Definir o Keyframe */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Começa totalmente invisível */
+        transform: translateY(15px); /* Desloca ligeiramente para cima */
+    }
+    to {
+        opacity: 1; /* Fica totalmente visível */
+        transform: translateY(0);
+    }
+}
+
+/* 2. Aplicar a animação ao corpo principal do conteúdo */
+
+/* Aplicar à tag <main> para animar todo o conteúdo principal */
+main {
+    opacity: 0; /* Garante que começa invisível antes da animação */
+    animation: fadeIn 0.7s ease-out forwards;
+}
+
+/* Opcional: Aplicar atrasos aos subelementos (search-bar e cards) para um efeito em cascata */
+
+.search-bar {
+    /* Herda o fadeIn do main, mas adicionamos um pequeno delay */
+   
+    animation-delay: 0.1s; /* Surge logo após o main começar */
+}
+
+.cards-wrapper {
+    /* Onde seus cards de produtos serão injetados */
+    animation-delay: 0.3s; /* Surge depois da barra de pesquisa */
 }
