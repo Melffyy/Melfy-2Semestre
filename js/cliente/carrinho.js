@@ -7,6 +7,7 @@ function carregarSacola() {
   const lojas = JSON.parse(localStorage.getItem('Lojas')) || [];
   const tbody = document.querySelector('tbody');
   const subtotalSpan = document.querySelector('#subtotal');
+ 
   const totalSpan = document.querySelector('#total');
 
   tbody.innerHTML = '';
@@ -174,102 +175,102 @@ document.addEventListener('sacolaAtualizada', () => {
   atualizarTotal();
 });
 
-// ---------- MODAL DE COMPRA ----------
-function abrirModalCompra() {
-  const modal = document.getElementById('modal-compra-buy');
-  modal.style.display = 'flex';
-  preencherProdutosModalCompra();
-  atualizarFreteCompra();
-}
+// // ---------- MODAL DE COMPRA ----------
+// function abrirModalCompra() {
+//   const modal = document.getElementById('modal-compra-buy');
+//   modal.style.display = 'flex';
+//   preencherProdutosModalCompra();
+//   atualizarFreteCompra();
+// }
 
-function fecharModalCompra() {
-  const modal = document.getElementById('modal-compra-buy');
-  modal.style.display = 'none';
-}
+// function fecharModalCompra() {
+//   const modal = document.getElementById('modal-compra-buy');
+//   modal.style.display = 'none';
+// }
 
-function preencherProdutosModalCompra() {
-  const sacola = JSON.parse(localStorage.getItem('Sacola')) || [];
-  const produtos = JSON.parse(localStorage.getItem('Produtos')) || [];
-  const lista = document.getElementById('lista-produtos-compra');
-  lista.innerHTML = '';
+// function preencherProdutosModalCompra() {
+//   const sacola = JSON.parse(localStorage.getItem('Sacola')) || [];
+//   const produtos = JSON.parse(localStorage.getItem('Produtos')) || [];
+//   const lista = document.getElementById('lista-produtos-compra');
+//   lista.innerHTML = '';
 
-  if (sacola.length === 0) {
-    lista.innerHTML = '<p>Sua sacola está vazia.</p>';
-    document.getElementById('total-compra').textContent = 'R$ 0,00';
-    window.modalSubtotalBuy = 0;
-    return;
-  }
+//   if (sacola.length === 0) {
+//     lista.innerHTML = '<p>Sua sacola está vazia.</p>';
+//     document.getElementById('total-compra').textContent = 'R$ 0,00';
+//     window.modalSubtotalBuy = 0;
+//     return;
+//   }
 
-  let subtotal = 0;
+//   let subtotal = 0;
 
-  sacola.forEach(item => {
-    const produto = produtos.find(p => p.idProduto === item.idProduto);
-    if (!produto) return;
+//   sacola.forEach(item => {
+//     const produto = produtos.find(p => p.idProduto === item.idProduto);
+//     if (!produto) return;
 
-    const nome = produto.nome || 'Produto';
-    const foto = produto.foto || 'img/default.jpg';
-    const preco = item.valorUnitario.toFixed(2).replace('.', ',');
-    const quantidade = item.quantidade;
+//     const nome = produto.nome || 'Produto';
+//     const foto = produto.foto || 'img/default.jpg';
+//     const preco = item.valorUnitario.toFixed(2).replace('.', ',');
+//     const quantidade = item.quantidade;
 
-    subtotal += item.valorTotal;
+//     subtotal += item.valorTotal;
 
-    const divProduto = document.createElement('div');
-    divProduto.style.display = 'flex';
-    divProduto.style.flexDirection = 'column';
-    divProduto.style.borderBottom = '1px solid var(--cor-botao-hover)';
-    divProduto.style.paddingBottom = '12px';
-    divProduto.style.marginBottom = '20px';
+//     const divProduto = document.createElement('div');
+//     divProduto.style.display = 'flex';
+//     divProduto.style.flexDirection = 'column';
+//     divProduto.style.borderBottom = '1px solid var(--cor-botao-hover)';
+//     divProduto.style.paddingBottom = '12px';
+//     divProduto.style.marginBottom = '20px';
 
-    divProduto.innerHTML = `
-      <div style="display: flex; width: 100%;">
-        <img src="${foto}" alt="${nome}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-right: 20px; border: 1px solid var(--cor-botao-hover);" />
-        <div style="flex: 1;">
-          <div style="font-weight: bold; color: var(--cor-nome);">${nome}</div>
-          <div style="color: var(--cor-footer-text); margin-top: 4px;">Preço unitário: R$ ${preco}</div>
-          <div style="color: var(--cor-footer-text); margin-top: 2px;">Quantidade: ${quantidade}</div>
-        </div>
-        <div style="font-weight: bold; color: var(--cor-laranja); min-width: 80px; text-align: right;">
-          R$ ${(item.valorTotal).toFixed(2).replace('.', ',')}
-        </div>
-      </div>
-    `;
+//     divProduto.innerHTML = `
+//       <div style="display: flex; width: 100%;">
+//         <img src="${foto}" alt="${nome}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-right: 20px; border: 1px solid var(--cor-botao-hover);" />
+//         <div style="flex: 1;">
+//           <div style="font-weight: bold; color: var(--cor-nome);">${nome}</div>
+//           <div style="color: var(--cor-footer-text); margin-top: 4px;">Preço unitário: R$ ${preco}</div>
+//           <div style="color: var(--cor-footer-text); margin-top: 2px;">Quantidade: ${quantidade}</div>
+//         </div>
+//         <div style="font-weight: bold; color: var(--cor-laranja); min-width: 80px; text-align: right;">
+//           R$ ${(item.valorTotal).toFixed(2).replace('.', ',')}
+//         </div>
+//       </div>
+//     `;
 
-    lista.appendChild(divProduto);
-  });
+//     lista.appendChild(divProduto);
+//   });
 
-  document.getElementById('total-compra').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
-  window.modalSubtotalBuy = subtotal;
-}
+//   document.getElementById('total-compra').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+//   window.modalSubtotalBuy = subtotal;
+// }
 
-function atualizarFreteCompra() {
-  const entrega = document.querySelector('input[name="entrega-buy"]:checked')?.value || 'retirada';
-  const valorFreteSpan = document.getElementById('total-frete-buy');
-  const totalProdutosSpan = document.getElementById('total-produtos-buy');
-  const totalModalSpan = document.getElementById('total-compra');
-  const totalGeralSpan = document.getElementById('total-geral-buy');
+// function atualizarFreteCompra() {
+//   const entrega = document.querySelector('input[name="entrega-buy"]:checked')?.value || 'retirada';
+//   const valorFreteSpan = document.getElementById('total-frete-buy');
+//   const totalProdutosSpan = document.getElementById('total-produtos-buy');
+//   const totalModalSpan = document.getElementById('total-compra');
+//   const totalGeralSpan = document.getElementById('total-geral-buy');
 
-  let frete = entrega === 'delivery' ? 10.0 : 0;
-  valorFreteSpan.textContent = `R$ ${frete.toFixed(2).replace('.', ',')}`;
+//   let frete = entrega === 'delivery' ? 10.0 : 0;
+//   valorFreteSpan.textContent = `R$ ${frete.toFixed(2).replace('.', ',')}`;
 
-  const totalProdutos = window.modalSubtotalBuy || 0;
-  totalProdutosSpan.textContent = `R$ ${totalProdutos.toFixed(2).replace('.', ',')}`;
-  totalModalSpan.textContent = `R$ ${totalProdutos.toFixed(2).replace('.', ',')}`;
-  totalGeralSpan.textContent = `R$ ${(totalProdutos + frete).toFixed(2).replace('.', ',')}`;
-}
+//   const totalProdutos = window.modalSubtotalBuy || 0;
+//   totalProdutosSpan.textContent = `R$ ${totalProdutos.toFixed(2).replace('.', ',')}`;
+//   totalModalSpan.textContent = `R$ ${totalProdutos.toFixed(2).replace('.', ',')}`;
+//   totalGeralSpan.textContent = `R$ ${(totalProdutos + frete).toFixed(2).replace('.', ',')}`;
+// }
 
-function finalizarCompra() {
-  const pagamento = document.querySelector('input[name="pagamento-buy"]:checked').value;
-  const entrega = document.querySelector('input[name="entrega-buy"]:checked').value;
+// function finalizarCompra() {
+//   const pagamento = document.querySelector('input[name="pagamento-buy"]:checked').value;
+//   const entrega = document.querySelector('input[name="entrega-buy"]:checked').value;
 
-  alert(`Compra finalizada!\nPagamento: ${pagamento}\nEntrega: ${entrega}`);
+//   alert(`Compra finalizada!\nPagamento: ${pagamento}\nEntrega: ${entrega}`);
 
-  localStorage.removeItem('Sacola');
-  carregarSacola();
-  if (window.atualizarContadorSacola) atualizarContadorSacola();
+//   localStorage.removeItem('Sacola');
+//   carregarSacola();
+//   if (window.atualizarContadorSacola) atualizarContadorSacola();
 
-  document.dispatchEvent(new Event('sacolaAtualizada'));
-  fecharModalCompra();
-}
+//   document.dispatchEvent(new Event('sacolaAtualizada'));
+//   fecharModalCompra();
+// }
 
 document.addEventListener('DOMContentLoaded', function () {
   const produtos = JSON.parse(localStorage.getItem('Produtos')) || [];
