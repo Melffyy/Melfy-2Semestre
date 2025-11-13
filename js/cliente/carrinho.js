@@ -7,6 +7,8 @@ function carregarSacola() {
   const lojas = JSON.parse(localStorage.getItem('Lojas')) || [];
   const tbody = document.querySelector('tbody');
   const subtotalSpan = document.querySelector('#subtotal');
+
+ 
  
   const totalSpan = document.querySelector('#total');
 
@@ -174,6 +176,115 @@ document.addEventListener('sacolaAtualizada', () => {
   carregarSacola();
   atualizarTotal();
 });
+
+// / ---------- MODAL DE COMPRA ----------
+function abrirModalCompra() {
+  const modal = document.getElementById('modal-compra-buy');
+  modal.style.display = 'flex';
+  preencherResumoCompra();
+}
+
+function fecharModalCompra() {
+  const modal = document.getElementById('modal-compra-buy');
+  modal.style.display = 'none';
+}
+
+function preencherResumoCompra() {
+  const sacola = JSON.parse(localStorage.getItem('Sacola')) || [];
+  let subtotal = 0;
+
+  sacola.forEach(item => {
+    subtotal += item.valorTotal || 0;
+  });
+
+  // Atualiza subtotal tanto no carrinho principal quanto no modal
+  document.querySelectorAll('#subtotal, #subtotal-modal').forEach(el => {
+    el.textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+  });
+
+  window.modalSubtotalBuy = subtotal;
+  atualizarFreteCompra(true);
+}
+
+function atualizarFreteCompra(inicial = false) {
+  const cepInput = document.querySelector('.cep');
+  const taxaEntregaCarrinho = document.getElementById('taxa-entrega');
+  const taxaEntregaModal = document.getElementById('taxa-entrega-modal');
+  const valorFrete = document.getElementById('valor-frete');
+  const totalCarrinho = document.getElementById('total');
+  const totalModal = document.getElementById('total-modal');
+
+  function calcularFrete() {
+    const cep = cepInput.value.trim();
+    let frete = 0;
+
+    // Verifica se CEP está completo
+    if (cep.length === 9) {
+      frete = 9;
+      valorFrete.textContent = 'R$ 9,00';
+      taxaEntregaCarrinho.textContent = 'R$ 9,00';
+      taxaEntregaModal.textContent = 'R$ 9,00';
+    } else {
+      valorFrete.textContent = 'R$ 0,00';
+      taxaEntregaCarrinho.textContent = 'R$ 0,00';
+      taxaEntregaModal.textContent = 'R$ 0,00';
+    }
+
+    const total = (window.modalSubtotalBuy || 0) + frete;
+
+    totalCarrinho.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    totalModal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+  }
+
+  cepInput.removeEventListener('input', calcularFrete);
+  cepInput.addEventListener('input', calcularFrete);
+
+  if (inicial) {
+    calcularFrete();
+  }
+}
+
+
+function finalizarCompra() {
+  const tipoPagamento =
+    document.querySelector('.modal_tipo:not([style*="display: none"])')?.id ||
+    'Nenhum selecionado';
+
+  alert(`Compra finalizada!\nForma de pagamento: ${tipoPagamento.replace('modal_', '')}`);
+
+  localStorage.removeItem('Sacola');
+  carregarSacola();
+  if (window.atualizarContadorSacola) atualizarContadorSacola();
+
+  fecharModalCompra();
+}
+
+// --- ABRIR E FECHAR MODAIS DE PAGAMENTO ---
+const modalCartao = document.getElementById('modal_cartao');
+const modalPix = document.getElementById('modal_pix');
+// Começam escondidos
+modalCartao.style.display = 'none';
+modalPix.style.display = 'none';
+
+document.getElementById('btn_cartao').addEventListener('click', () => {
+  document.getElementById('modal_cartao').style.display = 'block';
+  document.getElementById('modal_pix').style.display = 'none';
+});
+
+document.getElementById('btn_pix').addEventListener('click', () => {
+  document.getElementById('modal_pix').style.display = 'flex';
+  document.getElementById('modal_cartao').style.display = 'none';
+});
+
+// --- FECHAR MODAL AO CLICAR FORA ---
+document.getElementById('modal-compra-buy').addEventListener('click', function (event) {
+  // Se o clique for no fundo (overlay) e não dentro do modal, fecha
+  if (event.target === this) {
+    fecharModalCompra();
+  }
+});
+
+
 
 // // ---------- MODAL DE COMPRA ----------
 // function abrirModalCompra() {
@@ -344,6 +455,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.querySelector('.btn-add').addEventListener('click', adicionarNaSacola);
 });
+
 
 window.removerItem = removerItem;
 window.atualizarTotal = atualizarTotal;

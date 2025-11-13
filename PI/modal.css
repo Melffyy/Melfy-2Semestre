@@ -125,7 +125,7 @@ h4{
   font-weight: 600;
 
 }
-.btn_calcular{
+#btn_calcular{
     width: 100px;
     height: 20px;
     margin-top: 5px;

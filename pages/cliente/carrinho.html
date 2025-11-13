@@ -171,9 +171,9 @@
         <div class="conteudo_pagamento">
           <div class="titulo_btn">
             <h4 class="titulo_menor">Calcule o frete</h4>
-            <button class="btn_calcular" onclick="atualizarFreteCompra()">Calcular</button>
+            <!-- <button id="btn_calcular" >Calcular</button> -->
           </div>
-          <input type="text" class="cep" placeholder="CEP" oninput="atualizarFreteCompra()" >
+          <input type="text" class="cep" placeholder="CEP"  >
           <div class="dados">
             <span>Valor:</span>
             <span id="valor-frete">R$ 0,00</span>
@@ -185,15 +185,15 @@
         <div  class="conteudo_pagamento">
           <div>
             <span>Subtotal</span>
-            <span id="subtotal">R$ 0,00</span>
+            <span id="subtotal-modal">R$ 0,00</span>
           </div>
           <div>
             <span>Frete</span>
-            <span id="taxa-entrega">R$ 0,00</span>
+            <span id="taxa-entrega-modal">R$ 0,00</span>
           </div>
           <div style="font-weight:bold;">
             <span>Total</span>
-            <span id="total">R$ 0,00</span>
+            <span id="total-modal">R$ 0,00</span>
           </div>
           <button class="btn-compra" onclick="finalizarCompra()">Pagar</button>
         </div>
@@ -207,8 +207,6 @@
   
   <script type="module" src="../../js/cliente/carrinho.js"></script>
   <script type="module" src="../../js/main.js"></script>
-    <script type="module" src="../../js/cliente/carrinho2.js"></script>
-
-
+ 
 </body>
 </html>
