@@ -541,7 +541,13 @@ input:checked {
   font-weight: bold;
   margin-top: 10px;
 }
-
+.btn_add{
+  background-color: var(--accent-yellow);
+  border: none;
+}
+.btn_add:hover{
+   background-color: var(--accent-yellow-2);
+}
 .btn-add-buy {
   margin-top: 20px;
   padding: 14px 28px;
